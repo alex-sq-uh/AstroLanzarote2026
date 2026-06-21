@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alex-sq-uh.github.io/AstroLanzarote2026/sitemap.xml
