@@ -194,6 +194,22 @@
   .lk.map{color:#1f7a45}.lk.map:hover{border-color:#27ae60}
   .lk.call{color:#1f7a45}.lk.call:hover{border-color:#27ae60}
   .lk.wa{color:#128c3e}.lk.wa:hover{border-color:#25d366}
+  .lk.info{cursor:pointer;font-family:inherit;color:var(--primary)}
+  .lk.info:hover{border-color:var(--primary)}
+
+  /* ----- modal de info (historia / curiosidades) ----- */
+  .infomodal{display:none;position:fixed;inset:0;z-index:10001;background:rgba(8,15,40,.6);padding:1rem}
+  .infomodal.show{display:flex;align-items:flex-start;justify-content:center}
+  .infobox{background:var(--surface);border-radius:16px;max-width:480px;width:100%;margin:auto;box-shadow:var(--shadow-lg);overflow:hidden;animation:pop .18s ease}
+  @keyframes pop{from{transform:translateY(10px);opacity:.5}to{transform:none;opacity:1}}
+  .infobox .ih{background:var(--topbar-gradient);color:#fff;padding:.95rem 1.1rem;display:flex;align-items:center;gap:.55rem}
+  .infobox .ih .iico{font-size:1.3rem;flex:0 0 auto}
+  .infobox .ih b{font-size:1.05rem;font-weight:800;min-width:0}
+  .infobox .ih .ix{margin-left:auto;flex:0 0 auto;width:34px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}
+  .infobox .ih .ix:hover{background:rgba(255,255,255,.22)}
+  .infobox .ibody{padding:1.05rem 1.15rem 1.25rem;font-size:.92rem;line-height:1.6;color:var(--text);max-height:70vh;overflow-y:auto}
+  .infobox .ibody p{margin:0 0 .75rem}
+  .infobox .ibody p:last-child{margin:0}
 
   /* ----- filas (alojamiento / coche / teléfonos / reservas) ----- */
   .row{display:flex;align-items:flex-start;gap:.8rem;padding:.75rem 0;border-bottom:1px solid var(--border)}
@@ -347,7 +363,7 @@
       <div class="codebox" style="margin:.2rem 0 .4rem">🔖 VU5XP</div>
       <dl class="kv">
         <dt>Vehículo</dt><dd>Fiat 500 (o similar)</dd>
-        <dt>Conductor</dt><dd>Alejandro Esquinas Domínguez</dd>
+        <dt>Conductor</dt><dd>Alex</dd>
         <dt>Precio</dt><dd>124,29 €</dd>
         <dt>Duración</dt><dd>7 días</dd>
       </dl>
@@ -375,6 +391,23 @@
   <section class="page" id="page-reservas">
     <h2 class="sec">🎟️ Reservas</h2>
 
+    <!-- Vuelos -->
+    <div class="card">
+      <div class="pill">Vueling · ida y vuelta</div>
+      <h3 style="margin:.2rem 0 .5rem;color:var(--primary);font-size:1.12rem">✈️ Nuestros vuelos</h3>
+      <div class="row">
+        <span class="ic">🛫</span>
+        <div class="t"><b>Ida · Lunes 22 jun</b><span>Barcelona (BCN) 08:30 → Lanzarote (ACE) 10:50 · vuelo VY2472</span></div>
+      </div>
+      <div class="row">
+        <span class="ic">🛬</span>
+        <div class="t"><b>Vuelta · Domingo 28 jun</b><span>Lanzarote (ACE) 21:45 → Barcelona (BCN) 01:45 · vuelo VY2475 (llega de madrugada, lunes 29)</span></div>
+      </div>
+      <p class="muted" style="margin:.55rem 0 0;font-size:.82rem;line-height:1.45">
+        El lunes nos recoge un <b>taxi en la puerta de casa a las 6:10</b> para ir al aeropuerto de Barcelona.
+      </p>
+    </div>
+
     <!-- Timanfaya -->
     <div class="card">
       <div class="pill">Viernes 26 jun · 15:00</div>
@@ -383,10 +416,8 @@
         Ruta guiada en español desde Yaiza (gratuita, reservada). 3 km · 3 h · dificultad mínima.
       </p>
       <dl class="kv">
-        <dt>Permiso nº</dt><dd>5000608105</dd>
-        <dt>Contraseña</dt><dd><span class="codebox">🔑 M1908AM</span></dd>
         <dt>Horario</dt><dd>15:00 – 18:00</dd>
-        <dt>Plazas</dt><dd>2 (Magali Bianchi · Alejandro Esquinas)</dd>
+        <dt>Plazas</dt><dd>2 (Maggie y Alex)</dd>
         <dt>Encuentro</dt><dd>Plaza de los Remedios, Yaiza · <b>llegar 14:45</b></dd>
       </dl>
       <div class="links">
@@ -401,8 +432,8 @@
         <li>Puntualidad: se llega 15 min antes.</li>
       </ul>
       <p class="muted" style="margin:.5rem 0 0;font-size:.8rem;line-height:1.45">
-        Se puede cancelar por alerta meteorológica (amarilla/naranja/roja). Para acceder o cancelar
-        online hacen falta el permiso nº y la contraseña.
+        Lleva el justificante de la reserva (los datos de acceso están en el email). Se puede
+        cancelar por alerta meteorológica (amarilla/naranja/roja).
       </p>
     </div>
 
@@ -513,6 +544,14 @@
 
 </div>
 
+<!-- modal de info de cada sitio (historia / curiosidades) -->
+<div class="infomodal" id="infoModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="infobox">
+    <div class="ih"><span class="iico" id="infoIco">ℹ️</span><b id="infoTitle"></b><button class="ix" id="infoClose" aria-label="Cerrar">×</button></div>
+    <div class="ibody" id="infoBody"></div>
+  </div>
+</div>
+
 <footer>
   <svg class="planet" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <circle cx="32" cy="30" r="14" fill="#f5c84b"/>
@@ -542,60 +581,62 @@ var PER_ORDER = ["man","med","tar","noc"];
    tag ("key"|"book"). */
 var DIAS = [
   { id:"lun", d:[2026,6,22], dow:"Lunes",     dnum:"22", titulo:"Llegada, Teguise y La Santa", items:[
-    { per:"man", t:"10:30", name:"Llegada al aeropuerto", place:"Aeropuerto César Manrique (T1)", maps:"Aeropuerto de Lanzarote, Arrecife", ico:"✈️" },
-    { per:"man", t:"11:00", name:"Recoger el coche", place:"CICAR · Aeropuerto T1 · Reserva VU5XP", tel:"+34928822900", ico:"🚗", key:true },
-    { per:"med", name:"Villa de Teguise", place:"Antigua capital de la isla", maps:"Villa de Teguise, Lanzarote", ico:"🏘️" },
-    { per:"tar", t:"15:00", name:"Museo LagOmar", place:"La casa de Omar Sharif · Nazaret · 10–18h", maps:"Museo LagOmar, Nazaret, Lanzarote", ico:"🏛️", key:true },
-    { per:"tar", name:"Ciudad Estratificada", place:"Cantera de estratos volcánicos", maps:"Ciudad Estratificada, Lanzarote", ico:"🪨" },
+    { per:"man", t:"06:10", name:"Taxi a casa", place:"Nos recoge en la puerta de casa → Aeropuerto de Barcelona (BCN)", ico:"🚕" },
+    { per:"man", t:"08:30", name:"Vuelo a Lanzarote", place:"Vueling VY2472 · BCN 08:30 → ACE 10:50", ico:"✈️" },
+    { per:"man", t:"11:00", name:"Recoger el coche", place:"CICAR · Aeropuerto T1 · Reserva VU5XP", tel:"+34928822900", maps:"Aeropuerto de Lanzarote, Arrecife", ico:"🚗" },
+    { per:"med", name:"Villa de Teguise", place:"Antigua capital de la isla", maps:"Villa de Teguise, Lanzarote", ico:"🏘️", info:"Fue la capital de Lanzarote durante más de 400 años (desde 1418), hasta que en 1852 el testigo pasó a Arrecife. Lleva el nombre de la princesa aborigen Teguise. Sus calles empedradas guardan historias de ataques de piratas berberiscos: el 'Callejón de la Sangre' recuerda una matanza de 1569.\n\nSobre el pueblo vigila el castillo de Santa Bárbara, en la montaña de Guanapay. Los domingos por la mañana (9–14h) se llena con uno de los mercadillos más famosos de Canarias." },
+    { per:"tar", t:"15:00", name:"Museo LagOmar", place:"La casa de Omar Sharif · Nazaret · 10–18h", maps:"Museo LagOmar, Nazaret, Lanzarote", ico:"🏛️", key:true, info:"Una casa-laberinto excavada en una antigua cantera volcánica, con cuevas, túneles y terrazas, en la línea de César Manrique (la firmó su mano derecha, Jesús Soto).\n\nLa leyenda dice que el actor Omar Sharif la perdió en una partida de cartas a los dos días de comprarla… aunque él mismo desmintió la historia y dijo que fue un truco para atraer turismo. Abrió como museo en 1997 y hoy es también restaurante y bar." },
+    { per:"tar", name:"Ciudad Estratificada", place:"Cantera de estratos volcánicos", maps:"Ciudad Estratificada, Lanzarote", ico:"🪨", info:"No es una ciudad: es una antigua cantera donde la erosión ha dejado a la vista las capas (estratos) de lava y ceniza, formando paredes con rayas que parecen de otro planeta. Un rincón muy fotogénico y poco señalizado; ojo al pisar y al borde." },
     { per:"tar", name:"Compra en el súper", place:"Mercadona (de camino a casa)", maps:"Mercadona Tahíche, Lanzarote", ico:"🛒" },
-    { per:"noc", name:"Check-in en el apartamento", place:"Brisa del Mar · Sotavento 5, La Santa", maps:"Calle Sotavento 5, La Santa, Tinajo, Lanzarote", ico:"🔑", key:true },
-    { per:"noc", name:"Atardecer y cena en La Santa", place:"Paseo y cena por el pueblo", maps:"La Santa, Tinajo, Lanzarote", ico:"🌅" }
+    { per:"noc", name:"Check-in en el apartamento", place:"Brisa del Mar · Sotavento 5, La Santa", maps:"Calle Sotavento 5, La Santa, Tinajo, Lanzarote", ico:"🔑" },
+    { per:"noc", name:"Atardecer y cena en La Santa", place:"Paseo y cena por el pueblo", maps:"La Santa, Tinajo, Lanzarote", ico:"🌅", info:"Pueblo pesquero del noroeste, mundialmente conocido por el surf y por el complejo deportivo Club La Santa. Aquí está nuestro apartamento. El mar rompe fuerte: ideal para ver atardeceres y cenar pescado fresco." }
   ]},
   { id:"mar", d:[2026,6,23], dow:"Martes",    dnum:"23", titulo:"Papagayo, Hervideros y Janubio", items:[
     { per:"man", name:"Desayuno en casa", place:"En el apartamento", ico:"🥐" },
-    { per:"man", name:"Playas de Papagayo", place:"Calas vírgenes junto a Playa Blanca", maps:"Playas de Papagayo, Playa Blanca, Lanzarote", ico:"🏖️", key:true },
+    { per:"man", name:"Playas de Papagayo", place:"Calas vírgenes junto a Playa Blanca", maps:"Playas de Papagayo, Playa Blanca, Lanzarote", ico:"🏖️", key:true, info:"Un rosario de calas vírgenes de arena dorada y agua turquesa dentro del Monumento Natural de Los Ajaches. Están protegidas: se pagan 3 € por coche en la entrada (a pie o en bici es gratis).\n\nCerca está el yacimiento del Rubicón, el primer asentamiento europeo de Canarias. Lleva agua y sombra, porque allí hay muy poca." },
     { per:"med", name:"Almuerzo en Playa Blanca", place:"Pueblo costero del sur", maps:"Playa Blanca, Lanzarote", ico:"🍴" },
-    { per:"tar", name:"Los Charcones", place:"Piscinas naturales", maps:"Los Charcones, Playa Blanca, Lanzarote", ico:"🌊" },
-    { per:"tar", name:"Los Hervideros", place:"Acantilados y bufaderos de lava", maps:"Los Hervideros, Lanzarote", ico:"🌋" },
-    { per:"tar", name:"Charco Verde (El Golfo)", place:"Laguna verde del Charco de los Clicos", maps:"Charco de los Clicos, El Golfo, Lanzarote", ico:"💚" },
-    { per:"tar", name:"Atardecer en Playa del Janubio", place:"Salinas y puesta de sol", maps:"Salinas de Janubio, Yaiza, Lanzarote", ico:"🌇" },
-    { per:"noc", t:"20:00", name:"Cena en Mirador de las Salinas", place:"Arroces y pescado · Salinas de Janubio", maps:"Restaurante Mirador de las Salinas, Calle Los Molinos 5, Yaiza", tel:"+34928173070", ico:"🍤", tag:"book", key:true }
+    { per:"tar", name:"Los Charcones", place:"Piscinas naturales", maps:"Los Charcones, Playa Blanca, Lanzarote", ico:"🌊", info:"Piscinas naturales entre rocas volcánicas junto a Playa Blanca, con un agua increíblemente transparente. Bañarse depende del mar: con oleaje son peligrosas, así que mucha precaución." },
+    { per:"tar", name:"Los Hervideros", place:"Acantilados y bufaderos de lava", maps:"Los Hervideros, Lanzarote", ico:"🌋", info:"Acantilados donde la lava de Timanfaya llegó al mar y se solidificó de golpe, creando cuevas y 'bufaderos': agujeros por los que el mar, con marejada, escupe chorros de espuma a varios metros. Hay pasarelas y miradores integrados en la roca por César Manrique.\n\nCuriosidad: aquí se rodó parte de 'Hace un millón de años' (1966), con Raquel Welch." },
+    { per:"tar", name:"Charco Verde (El Golfo)", place:"Laguna verde del Charco de los Clicos", maps:"Charco de los Clicos, El Golfo, Lanzarote", ico:"💚", info:"Una laguna de un verde intenso en el cráter de un viejo volcán abierto al mar. El color se debe a unas algas microscópicas. En su arena negra aparecen olivinas, piedras semipreciosas de color verde oliva. El pueblo de El Golfo, al lado, es ideal para comer pescado." },
+    { per:"tar", name:"Atardecer en Playa del Janubio", place:"Salinas y puesta de sol", maps:"Salinas de Janubio, Yaiza, Lanzarote", ico:"🌇", info:"Las salinas de sal marina más grandes de Canarias (en marcha desde 1895): un tablero de balsas que al atardecer se tiñen de rosa y rojo por un crustáceo diminuto, la artemia. Producen el 75% de la sal del archipiélago y su flor de sal está premiadísima." },
+    { per:"noc", t:"20:00", name:"Cena en Mirador de las Salinas", place:"Arroces y pescado · Salinas de Janubio", maps:"Restaurante Mirador de las Salinas, Calle Los Molinos 5, Yaiza", tel:"+34928173070", ico:"🍤", tag:"book" }
   ]},
   { id:"mie", d:[2026,6,24], dow:"Miércoles", dnum:"24", titulo:"La Graciosa en bici", items:[
-    { per:"man", t:"10:00", name:"Ferry a La Graciosa", place:"Puerto de Órzola · Líneas Romero (~25 min)", maps:"Puerto de Órzola, Lanzarote", ico:"⛴️", key:true, tag:"book" },
+    { per:"man", t:"10:00", name:"Ferry a La Graciosa", place:"Puerto de Órzola · Líneas Romero (~25 min)", maps:"Puerto de Órzola, Lanzarote", ico:"⛴️", key:true, tag:"book", info:"La Graciosa es la 'octava isla' canaria, reconocida oficialmente en 2018, con apenas 700 habitantes y casi sin carreteras asfaltadas: se va a pie o en bici por caminos de arena. Forma parte de la Reserva Marina del Archipiélago Chinijo, la mayor de Europa.\n\nCaleta de Sebo es su único pueblo y el puerto de llegada. El cruce desde Órzola dura unos 25 minutos." },
     { per:"man", name:"Alquiler de bicicletas", place:"LaGraciosaBike · Caleta de Sebo", maps:"La Graciosa Bike, Avenida Virgen del Mar 77, Caleta de Sebo", tel:"+34692411616", wa:"34692411616", ico:"🚲" },
-    { per:"med", name:"Playa Francesa", place:"Aguas tranquilas frente a Lanzarote", maps:"Playa Francesa, La Graciosa", ico:"🏖️" },
-    { per:"med", name:"Pedro Barba", place:"Pueblito de casas blancas", maps:"Pedro Barba, La Graciosa", ico:"🏘️" },
-    { per:"tar", name:"Playa de la Cocina", place:"Junto a Montaña Amarilla", maps:"Playa de la Cocina, La Graciosa", ico:"🏝️" },
-    { per:"tar", name:"Playa de las Conchas", place:"La más espectacular (no apta para baño)", maps:"Playa de las Conchas, La Graciosa", ico:"🐚", key:true },
+    { per:"med", name:"Playa Francesa", place:"Aguas tranquilas frente a Lanzarote", maps:"Playa Francesa, La Graciosa", ico:"🏖️", info:"Cala de aguas tranquilas y poco profundas mirando a Lanzarote, una de las más cómodas para bañarse en La Graciosa. Está a los pies de la Montaña Amarilla." },
+    { per:"med", name:"Pedro Barba", place:"Pueblito de casas blancas", maps:"Pedro Barba, La Graciosa", ico:"🏘️", info:"Un diminuto poblado de casas blancas de pescadores (hoy casi todas de veraneo), tranquilísimo, al noreste de la isla. Tiene una pequeña piscina natural." },
+    { per:"tar", name:"Playa de la Cocina", place:"Junto a Montaña Amarilla", maps:"Playa de la Cocina, La Graciosa", ico:"🏝️", info:"La playa de postal de La Graciosa: arena clara, agua turquesa y la silueta de la Montaña Amarilla detrás. De las más bonitas del archipiélago." },
+    { per:"tar", name:"Playa de las Conchas", place:"La más espectacular (no apta para baño)", maps:"Playa de las Conchas, La Graciosa", ico:"🐚", key:true, info:"La playa más espectacular de la isla, de arena dorada frente al islote de Montaña Clara. ¡Importante! Las corrientes son fuertes y traicioneras: es para mirar y pasear, NO para bañarse." },
     { per:"tar", name:"Algo en Rosa's la Lía", place:"Caleta de Sebo", maps:"Rosa la Lia, Caleta de Sebo, La Graciosa", ico:"🍹" },
     { per:"noc", t:"18:00", name:"Vuelta a Lanzarote", place:"Ferry Caleta de Sebo → Órzola", maps:"Puerto de Caleta de Sebo, La Graciosa", ico:"⛴️" }
   ]},
   { id:"jue", d:[2026,6,25], dow:"Jueves",    dnum:"25", titulo:"Volcán del Cuervo y La Geria", items:[
-    { per:"man", t:"09:00", name:"Trekking Volcán del Cuervo", place:"Sendero circular por la Caldera de los Cuervos", maps:"Caldera de los Cuervos, Volcán del Cuervo, Lanzarote", ico:"🥾", key:true },
+    { per:"man", t:"09:00", name:"Trekking Volcán del Cuervo", place:"Sendero circular por la Caldera de los Cuervos", maps:"Caldera de los Cuervos, Volcán del Cuervo, Lanzarote", ico:"🥾", key:true, info:"Fue el PRIMER volcán que se abrió en las grandes erupciones de 1730, el 1 de septiembre, según narró el cura de Yaiza. Un sendero fácil y llano (~1h) rodea el cono y, por una brecha, se entra al interior del cráter. Paisaje lunar total; lleva agua y gorra porque no hay sombra." },
     { per:"med", name:"Comida en Casa Juan Ramón", place:"Cocina canaria · Conil (Tías)", maps:"Casa Juan Ramon, Carretera Tias Conil 42, Tias, Lanzarote", tel:"+34627835239", ico:"🍖" },
-    { per:"tar", name:"Las Grietas", place:"Grietas de lava al pie de Montaña Blanca", maps:"Las Grietas, Lanzarote", ico:"🪨" },
-    { per:"tar", t:"17:00", name:"Bodega Stratvs", place:"Visita guiada y cata · La Geria", maps:"Bodega Stratvs, La Geria, Lanzarote", tel:"+34928809977", ico:"🍷", tag:"book", key:true },
+    { per:"tar", name:"Las Grietas", place:"Grietas de lava al pie de Montaña Blanca", maps:"Las Grietas, Lanzarote", ico:"🪨", info:"Grietas profundas en la roca al pie de Montaña Blanca, formadas al enfriarse y contraerse la lava. Un sitio curioso y poco masificado; mucho cuidado al asomarse, porque son hondas." },
+    { per:"tar", t:"17:00", name:"Bodega Stratvs", place:"Visita guiada y cata · La Geria", maps:"Bodega Stratvs, La Geria, Lanzarote", tel:"+34928809977", ico:"🍷", tag:"book", key:true, info:"Estás en La Geria, el viñedo más raro del mundo: cada cepa crece en un hoyo (zoco) excavado en la ceniza volcánica (el 'picón') y protegida del viento por un muro de piedra en semicírculo. El picón retiene la humedad de la noche; por eso aquí se cultiva sin apenas lluvia.\n\nLa uva reina es la malvasía volcánica y, como a Canarias no llegó la filoxera, hay viñas bicentenarias. La vendimia es de las más tempranas de Europa (en julio)." },
     { per:"noc", t:"21:00", name:"Cena en Munsoo", place:"Slow food · Soo", maps:"Munsoo, San Juan Evangelista 107, Soo, Lanzarote", tel:"+34928399805", ico:"🥢", tag:"book" }
   ]},
   { id:"vie", d:[2026,6,26], dow:"Viernes",   dnum:"26", titulo:"Famara y Timanfaya", items:[
-    { per:"man", name:"Playa de Famara", place:"Playón de surf bajo el risco", maps:"Playa de Famara, Lanzarote", ico:"🏄", key:true },
+    { per:"man", name:"Playa de Famara", place:"Playón de surf bajo el risco", maps:"Playa de Famara, Lanzarote", ico:"🏄", key:true, info:"Un playón de 6 km bajo el imponente Risco de Famara, la 'Hawái de Europa' para surfistas y kitesurfistas. Aquí pasó César Manrique los veranos de su infancia ('me pasaba la vida corriendo por Famara como una cabra loca').\n\nEnfrente, la silueta de La Graciosa. Ojo a las mareas y a las corrientes: con marea baja la playa se hace enorme." },
     { per:"med", name:"Comida en Bar El Quemao", place:"Pescado y tapas · La Santa", maps:"Bar El Quemao, La Santa, Lanzarote", ico:"🐟" },
-    { per:"tar", t:"15:00", end:"18:00", name:"Timanfaya · Ruta Tremesana", place:"Reservada (permiso 5000608105) · encuentro 14:45 en Yaiza", maps:"Plaza de los Remedios, Yaiza, Lanzarote", tel:"+34928118042", ico:"🌋", tag:"book", key:true },
-    { per:"noc", name:"Las Amigas Rooftop", place:"Copas con vistas · Puerto del Carmen", maps:"Las Amigas Rooftop Bar, Puerto del Carmen, Lanzarote", ico:"🍸" }
+    { per:"tar", t:"15:00", end:"18:00", name:"Timanfaya · Ruta Tremesana", place:"Reservada · encuentro 14:45 en Yaiza (Plaza de los Remedios)", maps:"Plaza de los Remedios, Yaiza, Lanzarote", tel:"+34928118042", ico:"🌋", tag:"book", key:true, info:"Las Montañas del Fuego nacieron de seis años de erupciones (1730–1736) que sepultaron un cuarto de la isla. En el Islote de Hilario el calor del subsuelo supera los 600 ºC a pocos metros: hacen demostraciones echando agua que sale disparada como un géiser, y el restaurante El Diablo (de César Manrique) asa la carne con el calor del volcán.\n\nLa Tremesana es una ruta guiada a pie, en grupo pequeño y en español. Calzado cerrado obligatorio; lleva agua, gorra y DNI." },
+    { per:"noc", name:"Las Amigas Rooftop", place:"Copas con vistas · Puerto del Carmen", maps:"Las Amigas Rooftop Bar, Puerto del Carmen, Lanzarote", ico:"🍸", info:"Azotea chill-out en el casco viejo de Puerto del Carmen, con vistas al mar y al puerto. Famosa por sus puestas de sol con cóctel en mano." }
   ]},
   { id:"sab", d:[2026,6,27], dow:"Sábado",    dnum:"27", titulo:"Norte y delfines", items:[
-    { per:"man", name:"Caletón Blanco", place:"Arena blanca y charcos turquesa · Órzola", maps:"Caleton Blanco, Orzola, Lanzarote", ico:"🏖️" },
-    { per:"med", name:"Comida en Teleclub Ye", place:"Guachinche canario · Ye", maps:"Teleclub Ye, Calle San Francisco Javier 22, Ye, Lanzarote", tel:"+34690111294", ico:"🍲" },
-    { per:"med", name:"Mirador del Río", place:"Vistas a La Graciosa · 10–17h · 9 €", maps:"Mirador del Rio, Lanzarote", ico:"👁️", key:true },
-    { per:"tar", t:"18:00", name:"Avistamiento de delfines · WeWhale", place:"Barco eléctrico · Puerto Calero", maps:"Puerto Calero, Lanzarote", tel:"+34674030974", wa:"34674030974", ico:"🐬", tag:"book", key:true },
-    { per:"noc", name:"Cena en Punta Mujeres", place:"Piscinas naturales y marisco", maps:"Punta Mujeres, Lanzarote", ico:"🍽️" }
+    { per:"man", name:"Caletón Blanco", place:"Arena blanca y charcos turquesa · Órzola", maps:"Caleton Blanco, Orzola, Lanzarote", ico:"🏖️", info:"Playa de arena blanca que contrasta con la lava negra, con charcos turquesa poco profundos perfectos para un chapuzón tranquilo. Está en el norte, muy cerca de Órzola." },
+    { per:"med", name:"Comida en Teleclub Ye", place:"Guachinche canario · Ye", maps:"Teleclub Ye, Calle San Francisco Javier 22, Ye, Lanzarote", tel:"+34690111294", ico:"🍲", info:"El antiguo teleclub del pueblo de Ye (al pie del Risco), reconvertido en guachinche de comida canaria casera: papas arrugadas, queso, pescado frito y vino del país." },
+    { per:"med", name:"Mirador del Río", place:"Vistas a La Graciosa · 10–17h · 9 €", maps:"Mirador del Rio, Lanzarote", ico:"👁️", key:true, info:"Obra maestra de César Manrique (1973), tallada en lo alto del Risco de Famara, a casi 475 m, sobre una antigua batería militar del s. XIX. Casi no se ve desde fuera: se mimetiza con la roca.\n\nDesde sus ventanales circulares se contempla 'El Río' (el brazo de mar) y toda La Graciosa y el archipiélago Chinijo. Una de las mejores vistas de la isla." },
+    { per:"tar", t:"18:00", name:"Avistamiento de delfines · WeWhale", place:"Barco eléctrico · Puerto Calero", maps:"Puerto Calero, Lanzarote", tel:"+34674030974", wa:"34674030974", ico:"🐬", tag:"book", key:true, info:"Salida en barco eléctrico (silencioso y sin emisiones) desde Puerto Calero, pantalán F, para ver delfines y, con suerte, alguna ballena. Por aquí pasan delfines mulares, comunes y calderones. Lleva gorra y algo de abrigo: en el mar refresca." },
+    { per:"noc", name:"Cena en Punta Mujeres", place:"Piscinas naturales y marisco", maps:"Punta Mujeres, Lanzarote", ico:"🍽️", info:"Pueblo de casas blancas famoso por sus piscinas naturales de agua de mar entre la lava, muy típicas para un baño y cenar pescado al lado." }
   ]},
   { id:"dom", d:[2026,6,28], dow:"Domingo",   dnum:"28", titulo:"César Manrique y vuelta", items:[
-    { per:"man", t:"11:00", name:"Check-out del apartamento", place:"Salida antes de las 11:00 · La Santa", maps:"Calle Sotavento 5, La Santa, Tinajo, Lanzarote", ico:"🧳", key:true },
-    { per:"med", name:"Jardín de Cactus", place:"Última obra de Manrique · Guatiza · 10–17h · 9 €", maps:"Jardin de Cactus, Guatiza, Lanzarote", ico:"🌵", key:true },
-    { per:"tar", name:"Fundación César Manrique", place:"Casa-museo · Taro de Tahíche · 10–17:30h · 10 €", maps:"Fundacion Cesar Manrique, Taro de Tahiche, Lanzarote", tel:"+34928843138", ico:"🎨", key:true },
-    { per:"noc", t:"21:00", name:"Aeropuerto · devolución del coche", place:"Devolver el Fiat en CICAR (T1) y vuelo de vuelta", maps:"Aeropuerto de Lanzarote, Arrecife", tel:"+34928822900", ico:"✈️", key:true }
+    { per:"man", t:"11:00", name:"Check-out del apartamento", place:"Salida antes de las 11:00 · La Santa", maps:"Calle Sotavento 5, La Santa, Tinajo, Lanzarote", ico:"🧳" },
+    { per:"med", name:"Jardín de Cactus", place:"Última obra de Manrique · Guatiza · 10–17h · 9 €", maps:"Jardin de Cactus, Guatiza, Lanzarote", ico:"🌵", key:true, info:"La última gran obra de César Manrique (1990), levantada en una antigua cantera de picón que se usaba de vertedero. Reúne unos 4.500 cactus de 500 especies de los cinco continentes, coronada por un molino de gofio del s. XIX que aún funciona. No te pierdas el cactus llamado 'asiento de la suegra'." },
+    { per:"tar", name:"Fundación César Manrique", place:"Casa-museo · Taro de Tahíche · 10–17:30h · 10 €", maps:"Fundacion Cesar Manrique, Taro de Tahiche, Lanzarote", tel:"+34928843138", ico:"🎨", key:true, info:"La que fue casa de César Manrique durante 20 años (1968–1988), construida sobre la lava de 1730: la planta baja aprovecha cinco burbujas volcánicas como habitaciones, conectadas por túneles, con piscina en un jameo. Hoy es su fundación y museo (abrió en 1992, seis meses tras su muerte).\n\nManrique (Arrecife, 1919–1992) es el artista que diseñó casi todo lo que has visto en la isla: él convenció a Lanzarote de crecer sin destrozar el paisaje." },
+    { per:"noc", t:"21:00", name:"Devolución del coche", place:"CICAR · Aeropuerto T1", tel:"+34928822900", maps:"Aeropuerto de Lanzarote, Arrecife", ico:"🚗" },
+    { per:"noc", t:"21:45", name:"Vuelo de vuelta", place:"Vueling VY2475 · ACE 21:45 → BCN 01:45 (+1)", maps:"Aeropuerto de Lanzarote, Arrecife", ico:"✈️" }
   ]}
 ];
 
@@ -610,11 +651,19 @@ function pad(n){ return ("0"+n).slice(-2); }
 
 /* fecha-hora absoluta de un item con hora dentro de su día */
 function actDate(day, t){ var p=String(t).split(":"); return new Date(day.d[0], day.d[1]-1, day.d[2], +p[0], +p[1], 0, 0); }
-/* fin para el reloj en vivo: end si lo hay, si no +90 min desde el inicio */
-function endDate(day, it){
-  if(it.end) return actDate(day, it.end);
-  if(it.t){ var s=actDate(day, it.t); return new Date(s.getTime() + 90*60000); }
-  return null;
+
+/* ventana horaria por momento del día, para los items SIN hora concreta */
+var PERWIN = { man:[7,0,12,0], med:[12,0,16,0], tar:[16,0,20,0], noc:[20,0,23,59] };
+
+/* [inicio, fin] de un item: por su hora (con end o +90 min) o por su momento del día */
+function itemWindow(day, it){
+  if(it.t){
+    var s = actDate(day, it.t);
+    var e = it.end ? actDate(day, it.end) : new Date(s.getTime() + 90*60000);
+    return [s, e];
+  }
+  var w = PERWIN[it.per] || [8,0,12,0];
+  return [ new Date(day.d[0],day.d[1]-1,day.d[2],w[0],w[1],0,0), new Date(day.d[0],day.d[1]-1,day.d[2],w[2],w[3],0,0) ];
 }
 function dayKey(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
 function todayKey(){ return dayKey(new Date()); }
@@ -622,9 +671,9 @@ function todayKey(){ return dayKey(new Date()); }
 var NOWBADGE = '<span class="now">En marcha</span>';
 
 /* ====================== Render de un acto ====================== */
-function actCard(day, it){
-  var stamp = "";
-  if(it.t){ var s=actDate(day,it.t), e=endDate(day,it); stamp=' data-s="'+s.getTime()+'" data-e="'+(e?e.getTime():s.getTime())+'"'; }
+function actCard(day, it, di, ii){
+  var win = itemWindow(day, it);
+  var stamp = ' data-s="'+win[0].getTime()+'" data-e="'+win[1].getTime()+'"';
   var per = PERIODOS[it.per] || {ic:"•"};
   var time = it.t
     ? '<div class="time"><b>'+esc(it.t)+'</b>'+(it.end?'<span>'+esc(it.end)+'</span>':'')+'</div>'
@@ -634,6 +683,7 @@ function actCard(day, it){
   else if(it.key)     tag = '<span class="tag tag-key">Top</span>';
   var links = [];
   if(it.maps) links.push('<a class="lk map" href="'+mapsUrl(it.maps)+'" target="_blank" rel="noopener">📍 Maps</a>');
+  if(it.info) links.push('<button type="button" class="lk info" data-di="'+di+'" data-ii="'+ii+'">ℹ️ Info</button>');
   if(it.tel)  links.push('<a class="lk call" href="tel:'+it.tel+'">📞 Llamar</a>');
   if(it.wa)   links.push('<a class="lk wa" href="https://wa.me/'+it.wa+'" target="_blank" rel="noopener">💬 WhatsApp</a>');
   if(it.url)  links.push('<a class="lk" href="'+it.url+'" target="_blank" rel="noopener">🌐 Web</a>');
@@ -648,13 +698,15 @@ function actCard(day, it){
 
 /* render del plan de un día (agrupado por momento) */
 function renderDayPlan(day){
+  var di = DIAS.indexOf(day);
   var html = "";
   PER_ORDER.forEach(function(pk){
-    var its = day.items.filter(function(it){ return it.per===pk; });
-    if(!its.length) return;
+    var group = [];
+    day.items.forEach(function(it, ii){ if(it.per===pk) group.push([it, ii]); });
+    if(!group.length) return;
     var per = PERIODOS[pk];
     html += '<div class="per-h"><span class="pic">'+per.ic+'</span>'+per.label+'</div>';
-    html += its.map(function(it){ return actCard(day, it); }).join("");
+    html += group.map(function(g){ return actCard(day, g[0], di, g[1]); }).join("");
   });
   return html;
 }
@@ -802,6 +854,28 @@ function bindGo(scope){
   });
 }
 
+/* ====================== Modal de info ====================== */
+function openInfo(di, ii){
+  var day = DIAS[di]; if(!day) return;
+  var it = day.items[ii]; if(!it || !it.info) return;
+  document.getElementById("infoIco").textContent = it.ico || "ℹ️";
+  document.getElementById("infoTitle").textContent = it.name;
+  document.getElementById("infoBody").innerHTML = String(it.info).split("\n\n").map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("");
+  var m = document.getElementById("infoModal");
+  m.classList.add("show"); m.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+}
+function closeInfo(){ var m=document.getElementById("infoModal"); if(!m) return; m.classList.remove("show"); m.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
+function setupInfo(){
+  document.addEventListener("click", function(e){
+    var b = e.target.closest(".lk.info");
+    if(b){ e.preventDefault(); openInfo(+b.getAttribute("data-di"), +b.getAttribute("data-ii")); return; }
+    if(e.target.closest("#infoClose")){ closeInfo(); return; }
+    if(e.target === document.getElementById("infoModal")){ closeInfo(); }
+  });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeInfo(); });
+}
+
 /* ====================== init ====================== */
 (function init(){
   var t = findToday();
@@ -811,6 +885,7 @@ function bindGo(scope){
   updateStatus();
   setupSectionLinks();
   setupWhatsApp();
+  setupInfo();
   bindGo(document);
   setInterval(function(){ tickAgenda(); }, 30000);
   /* refresca "Hoy" y el estado por si cambia el día con la app abierta */

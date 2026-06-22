@@ -23,36 +23,45 @@ AstroLanzarote2026/
 
 ## Secciones (pestañas)
 **Hoy** (estado del viaje: cuenta atrás / día N de 7 / terminado, + plan del día) ·
-**Agenda** (selector de día L22→D28; cada día por momentos 🌅 Mañana / ☀️ Mediodía / 🌇 Tarde /
-🌙 Noche, con horas confirmadas y botón Google Maps por sitio; reloj en vivo que resalta lo que
-está *en marcha* el día de hoy) · **Alojamiento** (Brisa del Mar, Sotavento 5, La Santa) ·
-**Coche** (CICAR, reserva VU5XP) · **Reservas** (Timanfaya/Tremesana, ferry La Graciosa, delfines
+**Agenda** (se abre por defecto en el día de hoy; selector de día L22→D28; cada día por momentos
+🌅 Mañana / ☀️ Mediodía / 🌇 Tarde / 🌙 Noche; botón **Maps** y botón **ℹ️ Info** —modal con
+historia y curiosidades— por sitio; reloj en vivo que **atenúa lo ya pasado** y **resalta lo que
+está en marcha**) · **Alojamiento** (Brisa del Mar, Sotavento 5, La Santa) · **Coche** (CICAR,
+reserva VU5XP) · **Reservas** (✈️ Vuelos Vueling, Timanfaya/Tremesana, ferry La Graciosa, delfines
 WeWhale + comidas con reserva) · **Teléfonos** (112, CICAR, Timanfaya, WeWhale, taxi + WhatsApp).
 
 ## Datos editables (al principio del `<script>` de `index.html`)
 - **`DIAS`** — array de días. Cada día: `id`, `d:[año,mes,día]`, `dow`, `dnum`, `titulo`, `items[]`.
-  Cada item: `per` (`man|med|tar|noc`), `t`/`end` (hora, opcional), `name`, `place`, `note`,
-  `maps` (texto que se convierte en enlace `?q=`), `tel`, `wa`, `url`, `ico`, `key` (imprescindible),
-  `tag` (`book`). El orden dentro de cada momento es el del array.
+  Cada item: `per` (`man|med|tar|noc`), `t`/`end` (hora, opcional), `name`, `place`,
+  `maps` (texto que se convierte en enlace `?q=`), `info` (texto largo del modal ℹ️; párrafos
+  separados por `\n\n`), `tel`, `wa`, `url`, `ico`, `key` (imprescindible), `tag` (`book`).
+  El orden dentro de cada momento es el del array.
 - **`PERIODOS`** — etiquetas e iconos de los momentos del día.
 - **`GRUPO_WHATSAPP`** — vacío. Pon el número internacional sin signos (ej. `"34611223344"`) y
   aparece el botón directo al chat del grupo.
 
 ### Lógica de tiempo
-- `actDate(day,t)` = fecha-hora absoluta del item. `endDate` usa `end` si existe, si no +90 min.
+- `itemWindow(day,it)` = ventana `[inicio,fin]` de cada item. Si tiene hora `t`, usa `t`→`end`
+  (o +90 min); si NO tiene hora, usa la franja de su momento del día (`PERWIN`: man 7–12, med 12–16,
+  tar 16–20, noc 20–24). Así **todos** los items se pueden marcar como pasados o en marcha.
 - `tickAgenda()` (cada 30 s) marca **live** (verde) y **past** (atenuado) comparando `Date.now()`
   con `data-s`/`data-e`. Solo se muestra el indicador "🕒 Ahora…" si HOY cae dentro del viaje.
+- La agenda se abre por defecto en el día de hoy (`findToday()` en el `init`).
 - `updateStatus()` pinta el estado del hero; `renderHoy()` muestra el plan del día actual (o cuenta
-  atrás si aún no empieza / despedida si ya terminó).
+  atrás si aún no empieza / despedida si ya terminó). El modal ℹ️ lo gestiona `openInfo/closeInfo`.
 
 ## Datos del viaje (confirmados / investigados jun 2026)
+> **Privacidad:** al ser un repo público, NO se incluyen apellidos ni identificadores (DNI/NIE,
+> permiso ni contraseña de la reserva de Timanfaya). Esos datos están solo en el email de la reserva.
+- **Vuelos (Vueling):** ida lun 22 — BCN 08:30 → ACE 10:50 (VY2472); vuelta dom 28 — ACE 21:45 →
+  BCN 01:45 +1 (VY2475). Lunes: **taxi en la puerta de casa a las 6:10** hacia el aeropuerto de BCN.
 - **Alojamiento:** Brisa del Mar — C/ Sotavento 5, La Santa (Tinajo), 2ª planta, puerta blanca.
   Entrada lun 22; salida dom 28 a las 11:00. [Airbnb 21012416].
 - **Coche:** CICAR, reserva **VU5XP**, Fiat 500 (o similar). Recogida 22/06 11:00 y devolución
   28/06 21:00 en **Aeropuerto T1**. 124,29 € · 928 822 900.
-- **Timanfaya – Tremesana:** vie 26 jun 15:00–18:00. Permiso **5000608105** / contraseña **M1908AM**.
-  Encuentro Plaza de los Remedios (Yaiza), llegar 14:45. Titular Magali Bianchi (NIE Y7511334P) +
-  Alejandro Esquinas (DNI 47818843A). Info Centro de Visitantes Mancha Blanca: 928 118 042.
+- **Timanfaya – Tremesana:** vie 26 jun 15:00–18:00 (ruta guiada gratuita, ya reservada). Encuentro
+  en Plaza de los Remedios (Yaiza), llegar 14:45. Calzado cerrado + DNI. Info Centro de Visitantes
+  Mancha Blanca: 928 118 042. (Permiso/contraseña: en el email, no se publican.)
 - **Ferry La Graciosa (Líneas Romero):** mié 24. Órzola→Caleta de Sebo (~25 min). Salidas Órzola
   8:30/10:00/11:00/12:00/13:30/16:00/17:00/18:00. Plan: ida 10:00, vuelta 18:00. ~15 € i/v no residente.
 - **Bicis La Graciosa:** LaGraciosaBike, Caleta de Sebo · 692 411 616.
@@ -79,7 +88,8 @@ Generador (no vive en esta carpeta): **`.claude/gen-og-lanzarote.ps1`** (GDI+ de
 ⚠️ Windows PowerShell 5.1 lee los `.ps1` como ANSI: los textos con tildes se construyen con
 códigos `[char]` para que no salgan mal. Ejecutar como `powershell -File ...` (no inline).
 
-## Despliegue (pendiente de decisión del dueño)
-URL base usada en el SEO/OG: **`https://alex-sq-uh.github.io/AstroLanzarote2026/`** (constante en el
-`<head>` y en `robots.txt`/`sitemap.xml`). Si el repo se llama distinto, cambiarla.
-**No hacer `git push` sin confirmación.**
+## Despliegue
+**En vivo:** https://alex-sq-uh.github.io/AstroLanzarote2026/ (GitHub Pages, repo
+`alex-sq-uh/AstroLanzarote2026`, rama `main` / raíz). Esa URL es la base del SEO/OG (constante en el
+`<head>` y en `robots.txt`/`sitemap.xml`). Tras cada push, Pages tarda 1–2 min en actualizar.
+**No hacer `git push` sin confirmación del dueño.**
