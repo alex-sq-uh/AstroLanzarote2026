@@ -26,7 +26,9 @@ AstroLanzarote2026/
 **Agenda** (se abre por defecto en el día de hoy; selector de día L22→D28; cada día por momentos
 🌅 Mañana / ☀️ Mediodía / 🌇 Tarde / 🌙 Noche; botón **Maps** y botón **ℹ️ Info** —modal con
 historia y curiosidades— por sitio; reloj en vivo que **atenúa lo ya pasado** y **resalta lo que
-está en marcha**) · **Alojamiento** (Brisa del Mar, Sotavento 5, La Santa) · **Coche** (CICAR,
+está en marcha**) · **Fiestas** (Noche de San Juan del 23 jun —Haría, Arrecife, Playa Honda— y
+Fiestas de La Vegueta/Tinajo del 25–27 jun, con Google Maps) · **Alojamiento** (Brisa del Mar,
+Sotavento 5, La Santa) · **Coche** (CICAR,
 reserva VU5XP) · **Reservas** (✈️ Vuelos Vueling, Timanfaya/Tremesana, ferry La Graciosa, delfines
 WeWhale + comidas con reserva) · **Teléfonos** (112, CICAR, Timanfaya, WeWhale, taxi + WhatsApp).
 

@@ -281,6 +281,7 @@
   <div class="tabs-in" id="tabs">
     <button class="tab active" data-page="hoy"><span class="ic">📍</span>Hoy</button>
     <button class="tab" data-page="agenda"><span class="ic">🗓️</span>Agenda</button>
+    <button class="tab" data-page="fiestas"><span class="ic">🎉</span>Fiestas</button>
     <button class="tab" data-page="alojamiento"><span class="ic">🏠</span>Alojamiento</button>
     <button class="tab" data-page="coche"><span class="ic">🚗</span>Coche</button>
     <button class="tab" data-page="reservas"><span class="ic">🎟️</span>Reservas</button>
@@ -325,6 +326,86 @@
     <div class="agenda-now" id="agendaNow"></div>
     <div id="dayhead"></div>
     <div id="dayplan"></div>
+  </section>
+
+  <!-- ============ FIESTAS ============ -->
+  <section class="page" id="page-fiestas">
+    <h2 class="sec">🎉 Fiestas durante el viaje</h2>
+    <div class="notice">
+      Coincidís con la <b>Noche de San Juan</b> (la gran fiesta del fuego canaria, el martes 23) y con
+      las <b>Fiestas de La Vegueta</b>, en vuestro propio municipio (Tinajo). Esto es lo que pilla del 22 al 28.
+    </div>
+
+    <!-- San Juan -->
+    <div class="card">
+      <div class="pill">Martes 23 jun · por la noche</div>
+      <h3 style="margin:.2rem 0 .15rem;color:var(--primary);font-size:1.15rem">🔥 Noche de San Juan</h3>
+      <p class="muted" style="margin:0 0 .6rem;font-size:.92rem;line-height:1.55">
+        La noche más corta del año se celebra con hogueras junto al mar para dar la bienvenida al verano.
+        La tradición manda saltar la hoguera para la buena suerte y mojarse los pies en el mar a
+        medianoche. El fuego se enciende hacia las 00:00 del día 24. Las principales:
+      </p>
+      <div class="row">
+        <span class="ic">🔥</span>
+        <div class="t"><b>Haría — el epicentro</b><span>En la plaza se quema a “Don Facundo” (~23:00), con baile del fuego, fuegos artificiales y verbena. Haría está de fiesta toda la semana por su patrón, San Juan.</span></div>
+        <a class="btn" href="https://maps.google.com/?q=Plaza%20de%20Har%C3%ADa%2C%20Lanzarote" target="_blank" rel="noopener">Maps</a>
+      </div>
+      <div class="row">
+        <span class="ic">🏖️</span>
+        <div class="t"><b>Arrecife — Playa del Reducto</b><span>Desde las 18:00: sardinada, piñas asadas, música en directo y la gran hoguera junto al mar (más hogueras por los barrios).</span></div>
+        <a class="btn" href="https://maps.google.com/?q=Playa%20del%20Reducto%2C%20Arrecife%2C%20Lanzarote" target="_blank" rel="noopener">Maps</a>
+      </div>
+      <div class="row">
+        <span class="ic">🎶</span>
+        <div class="t"><b>Playa Honda — Playa del Curita</b><span>Desde las 17:30: talleres, actuaciones y ambiente familiar a pie de playa.</span></div>
+        <a class="btn" href="https://maps.google.com/?q=Playa%20del%20Curita%2C%20Playa%20Honda%2C%20Lanzarote" target="_blank" rel="noopener">Maps</a>
+      </div>
+      <p class="muted" style="margin:.55rem 0 0;font-size:.8rem;line-height:1.45">
+        Os pilla el día de Papagayo/Janubio (martes): después de la cena podéis acercaros a una hoguera.
+      </p>
+    </div>
+
+    <!-- La Vegueta -->
+    <div class="card">
+      <div class="pill">25 jun – 5 jul · Tinajo</div>
+      <h3 style="margin:.2rem 0 .15rem;color:var(--primary);font-size:1.15rem">🎪 Fiestas de La Vegueta</h3>
+      <p class="muted" style="margin:0 0 .5rem;font-size:.92rem;line-height:1.55">
+        Las fiestas patronales del pueblo de La Vegueta (Tinajo), a un paso de La Santa, en honor a
+        Nuestra Señora de Regla. Mezclan lo religioso con verbenas, música canaria, barbacoas populares
+        y deporte. Lo que os coincide:
+      </p>
+      <ul class="checklist">
+        <li><b>Jue 25:</b> barbacoa popular en la plaza + concierto del Grupo Alegranza.</li>
+        <li><b>Vie 26:</b> Chinijos Trail La Vegueta (carrera infantil).</li>
+        <li><b>Sáb 27:</b> Trail La Vegueta (carrera de montaña).</li>
+      </ul>
+      <div class="row" style="margin-top:.5rem">
+        <span class="ic">📍</span>
+        <div class="t"><b>La Vegueta</b><span>Plaza del pueblo · Tinajo</span></div>
+        <a class="btn" href="https://maps.google.com/?q=La%20Vegueta%2C%20Tinajo%2C%20Lanzarote" target="_blank" rel="noopener">Maps</a>
+      </div>
+      <p class="muted" style="margin:.5rem 0 0;font-size:.8rem;line-height:1.45">
+        El día grande (procesión de la Virgen de Regla) es ya a primeros de julio, cuando os habréis ido.
+      </p>
+    </div>
+
+    <!-- Bonus: FesTVal -->
+    <div class="card">
+      <div class="pill">25–27 jun · Arrecife</div>
+      <h3 style="margin:.2rem 0 .15rem;color:var(--primary);font-size:1.05rem">📺 Además: Meetings FesTVal</h3>
+      <p class="muted" style="margin:0;font-size:.9rem;line-height:1.55">
+        Encuentro del sector de la televisión y el audiovisual en Arrecife (El Almacén, Real Club
+        Náutico…). No es una fiesta popular al uso, pero tiene actividades abiertas al público.
+      </p>
+      <div class="links">
+        <a class="lk map" href="https://maps.google.com/?q=El%20Almac%C3%A9n%2C%20Arrecife%2C%20Lanzarote" target="_blank" rel="noopener">📍 Maps</a>
+      </div>
+    </div>
+
+    <p class="muted" style="font-size:.8rem;line-height:1.45;text-align:center;margin-top:.4rem">
+      Los programas de 2026 pueden ajustarse: confirma horarios el mismo día en las webs de los
+      ayuntamientos de Haría, Arrecife y Tinajo.
+    </p>
   </section>
 
   <!-- ============ ALOJAMIENTO ============ -->
